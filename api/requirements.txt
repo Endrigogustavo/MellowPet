@@ -1,9 +1,9 @@
-fastapi==0.111.0
-uvicorn==0.29.0
-python-multipart==0.0.9
-pydantic==2.12.5
-pydantic-settings==2.13.1
-email-validator==2.2.0
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.3
+email-validator==2.4.0
 
 # ── IA conversacional ────────────────────────────────────────────────────────
 # Os SDKs sao importados sob demanda; instale apenas o do provedor que usar.
@@ -12,6 +12,6 @@ anthropic==0.26.0
 openai==1.30.1
 
 # ── Utils ────────────────────────────────────────────────────────────────────
-python-dotenv==1.0.1
+python-dotenv==1.2.4
 httpx==0.28.1
-PyJWT==2.9.0
+PyJWT==2.15.1
