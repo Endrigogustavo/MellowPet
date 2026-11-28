@@ -1,0 +1,68 @@
+name: 🐛 Bug
+description: Algo não funciona como deveria
+title: 'fix: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! **Falha de segurança ou privacidade?** Não abra
+        issue pública — use o [reporte privado](https://github.com/Endrigogustavo/MellowPet/security/advisories/new).
+
+        Não cole prints com rosto, nome ou dados de saúde de pessoas reais.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde acontece?
+      multiple: true
+      options:
+        - App (celular)
+        - Leitura facial / visão
+        - Área do cuidador
+        - Chat / insights de IA
+        - Widgets
+        - Relógio (Wear OS)
+        - API
+        - Banco / Supabase
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema com clareza.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir a tela ...
+        2. Tocar em ...
+        3. Ver o erro
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que era esperado?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão / commit
+      placeholder: 'v2.0.0, ou o hash do commit da staging'
+  - type: input
+    id: device
+    attributes:
+      label: Aparelho e sistema
+      placeholder: 'Galaxy A54, Android 14 · Galaxy Watch 4, Wear OS 4'
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Saída do console, `adb logcat` ou da API. Remova chaves e dados pessoais.
+      render: shell

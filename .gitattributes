@@ -1,0 +1,23 @@
+# Normaliza quebras de linha no repositório (o time usa Windows e Linux).
+* text=auto
+
+# Scripts de shell e Gradle wrapper precisam de LF para rodar no CI.
+*.sh      text eol=lf
+gradlew   text eol=lf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+# Binários
+*.png     binary
+*.jpg     binary
+*.ttf     binary
+*.otf     binary
+*.jar     binary
+*.aar     binary
+*.keystore binary
+*.task    binary
+
+# Estatísticas de linguagem do GitHub: assets gerados e libs vendorizadas
+app/assets/**                         linguist-generated
+app/modules/mellow-spotify/android/libs-repo/** linguist-vendored
+app/modules/mellow-widget/android/src/main/res/drawable/** linguist-generated

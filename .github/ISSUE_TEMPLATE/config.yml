@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Vulnerabilidade de segurança ou privacidade
+    url: https://github.com/Endrigogustavo/MellowPet/security/advisories/new
+    about: Reporte em particular. Não abra issue pública.
+  - name: 💛 Precisa de ajuda agora? CVV — ligue 188 ou acesse cvv.org.br
+    url: https://cvv.org.br
+    about: O MellowPet não substitui atendimento profissional. O CVV atende 24h, de graça.

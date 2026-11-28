@@ -1,0 +1,53 @@
+name: 🚀 Funcionalidade
+description: Sugira algo novo ou uma melhoria
+title: 'feat: '
+labels: [feature]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema isso resolve?
+      description: Conte a dor de quem usa o app, não a solução ainda.
+      placeholder: 'Quando eu ..., eu preciso ..., porque ...'
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposta
+      description: Como você imagina a solução?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      multiple: true
+      options:
+        - App (celular)
+        - Leitura facial / visão
+        - Área do cuidador
+        - Chat / insights de IA
+        - Widgets
+        - Relógio (Wear OS)
+        - API
+        - Banco / Supabase
+        - Identidade visual
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacidade
+      options:
+        - label: Esta proposta envia dados novos para fora do aparelho
+        - label: Esta proposta muda o que o cuidador consegue ver
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      placeholder: |
+        - [ ] ...
+        - [ ] ...

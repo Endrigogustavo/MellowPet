@@ -1,0 +1,26 @@
+name: 🧩 Tarefa
+description: Trabalho técnico, manutenção ou documentação
+title: 'chore: '
+labels: [chore]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Por que essa tarefa precisa ser feita?
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: O que fazer
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definição de pronto
+      placeholder: 'CI verde, documentação atualizada, ...'

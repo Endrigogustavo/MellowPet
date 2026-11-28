@@ -5,9 +5,8 @@ app mobile com MediaPipe; a API não recebe frames nem pixels.
 
 ## Stack
 
-- **FastAPI** — framework web assíncrono
-- **MediaPipe Face Landmarker** — inferência local no app mobile
-- **FastAPI** — endpoints assíncronos para IA e conteúdo
+- **FastAPI** — framework web assíncrono para IA e conteúdo
+- **MediaPipe Face Landmarker** — inferência local no app mobile (fora da API)
 - **Supabase** — banco, autenticação e RLS acessados pelo app
 - **Gemini, Anthropic e OpenAI** — provedores opcionais com fallback offline
 

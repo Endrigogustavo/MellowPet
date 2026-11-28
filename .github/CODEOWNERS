@@ -1,0 +1,11 @@
+# Revisores padrão de cada parte do repositório.
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+*                   @Endrigogustavo
+
+/.github/           @Endrigogustavo
+/api/               @Endrigogustavo
+/supabase/          @Endrigogustavo
+/app/               @Endrigogustavo @PedroFAraujo
+/app/modules/mellow-vision/  @Endrigogustavo @PedroFAraujo
+/docs/specs/        @Endrigogustavo @PedroFAraujo
