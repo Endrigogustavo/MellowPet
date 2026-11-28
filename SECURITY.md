@@ -52,5 +52,5 @@ Fora do escopo:
 
 ## Controles já implementados
 
-Veja a seção [Segurança e privacidade](README.md#-segurança-e-privacidade) do
+Veja a seção [Segurança e privacidade](README.md#segurança-e-privacidade) do
 README para a lista de controles e onde cada um está no código.

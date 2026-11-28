@@ -21,13 +21,13 @@ apoio de IA — com privacidade por padrão.
 ![Supabase](https://img.shields.io/badge/Supabase-RLS-3ECF8E?logo=supabase&logoColor=white)
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-Kotlin%20%2B%20Compose-4285F4?logo=wearos&logoColor=white)
 
-[Funcionalidades](#-funcionalidades) ·
-[Arquitetura](#-arquitetura) ·
-[Como rodar](#-como-rodar) ·
-[Qualidade](#-qualidade-e-ci) ·
-[Segurança](#-segurança-e-privacidade) ·
-[Roadmap](#-roadmap) ·
-[Contribuir](#-como-contribuir)
+[Funcionalidades](#funcionalidades) ·
+[Arquitetura](#arquitetura) ·
+[Como rodar](#como-rodar) ·
+[Qualidade](#qualidade-e-ci) ·
+[Segurança](#segurança-e-privacidade) ·
+[Roadmap](#roadmap) ·
+[Contribuir](#como-contribuir)
 
 </div>
 
@@ -38,7 +38,7 @@ apoio de IA — com privacidade por padrão.
 
 ---
 
-## 💡 Sobre o projeto
+## Sobre o projeto
 
 O Mellow é uma foquinha que percebe como você está — às vezes antes de você
 mesmo. O app lê expressões faciais **no próprio aparelho**, transforma isso em
@@ -53,11 +53,11 @@ Três princípios guiam as decisões técnicas:
 2. **Funciona sem IA.** Chat e insights usam provedores de IA quando há chave;
    sem chave, a API responde com conteúdo de apoio pré-escrito.
 3. **Honestidade sobre limites.** O que ainda não está pronto para dados reais
-   está documentado — veja [Segurança e privacidade](#-segurança-e-privacidade).
+   está documentado — veja [Segurança e privacidade](#segurança-e-privacidade).
 
 Desenvolvido como projeto acadêmico na FATEC Zona Leste.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 <table>
 <tr>
@@ -95,24 +95,24 @@ Desenvolvido como projeto acadêmico na FATEC Zona Leste.
 </tr>
 </table>
 
-## 🏗 Arquitetura
+## Arquitetura
 
 ```mermaid
 flowchart LR
-  subgraph Phone["📱 Celular"]
+  subgraph Phone["Celular"]
     Cam[Câmera] --> Vision["mellow-vision<br/>MediaPipe + classificador temporal"]
     Vision -- "sinais derivados<br/>(sem pixels)" --> App["App React Native"]
     App --> Queue[("Fila offline<br/>SQLite + SQLCipher")]
   end
 
-  Watch["⌚ Galaxy Watch<br/>Kotlin + Compose"] <-- "Data Layer" --> App
+  Watch["Galaxy Watch<br/>Kotlin + Compose"] <-- "Data Layer" --> App
 
   App -- "eventos agregados<br/>auth + RLS" --> Supa[("Supabase<br/>Postgres · Auth · Realtime")]
   App -- "chat e insights<br/>X-API-Key" --> API["FastAPI"]
   API --> AI["Gemini · Claude · OpenAI<br/>(com fallback offline)"]
 
   Supa -- "webhook" --> Push["Edge Function<br/>care-push"]
-  Push --> Carer["📱 Cuidador"]
+  Push --> Carer["Cuidador"]
 ```
 
 | Componente | Responsabilidade |
@@ -125,7 +125,7 @@ flowchart LR
 
 Decisões registradas em [`docs/adr/`](docs/adr/).
 
-## 🧰 Stack
+## Stack
 
 | Camada | Tecnologias |
 |---|---|
@@ -137,7 +137,7 @@ Decisões registradas em [`docs/adr/`](docs/adr/).
 | Relógio | Kotlin, Jetpack Compose for Wear OS, Health Services |
 | CI/CD | GitHub Actions, CodeQL, Dependabot, Release Drafter |
 
-## 📁 Estrutura do repositório
+## Estrutura do repositório
 
 ```
 MellowPet/
@@ -158,7 +158,7 @@ MellowPet/
 └── .github/             # workflows, templates e automações
 ```
 
-## 🚀 Como rodar
+## Como rodar
 
 ### Pré-requisitos
 
@@ -241,7 +241,7 @@ Aplique as migrations de [`supabase/migrations/`](supabase/migrations/) em
 ordem e configure a edge function `care-push`. Veja
 [`supabase/README.md`](supabase/README.md).
 
-## ✅ Qualidade e CI
+## Qualidade e CI
 
 | Parte | Comando local | No CI |
 |---|---|---|
@@ -262,7 +262,7 @@ Automação no GitHub:
 | [`Labels`](.github/workflows/labels.yml) | mudança em `.github/labels.yml` | sincroniza as labels do repositório |
 | [Dependabot](.github/dependabot.yml) | semanal | PRs agrupados de pip, npm, Gradle, Docker e Actions |
 
-## 🔒 Segurança e privacidade
+## Segurança e privacidade
 
 Controles implementados e verificáveis no código:
 
@@ -291,7 +291,7 @@ Limites conhecidos — importantes antes de usar com dados reais:
 
 Encontrou uma vulnerabilidade? Siga o [SECURITY.md](SECURITY.md).
 
-## 🗺 Roadmap
+## Roadmap
 
 Acompanhe no [quadro Kanban do projeto](https://github.com/Endrigogustavo/MellowPet/projects).
 
@@ -306,7 +306,7 @@ Acompanhe no [quadro Kanban do projeto](https://github.com/Endrigogustavo/Mellow
 - [ ] Suporte a múltiplos idiomas
 - [ ] Análise preditiva de bem-estar
 
-## 📚 Documentação
+## Documentação
 
 | Documento | Conteúdo |
 |---|---|
@@ -321,7 +321,7 @@ Acompanhe no [quadro Kanban do projeto](https://github.com/Endrigogustavo/Mellow
 | [`docs/ux/`](docs/ux/) | Diagnósticos e relatórios de UX |
 | [`CHANGELOG.md`](CHANGELOG.md) | Histórico de versões |
 
-## 🎨 Identidade visual
+## Identidade visual
 
 O Mellow é uma foca desenhada em geometria vetorial. Todos os assets derivam
 de um único arquivo ([`brand/mellow_mark.py`](brand/mellow_mark.py)), então a
@@ -339,14 +339,14 @@ python brand/generate_assets.py
 | Lavanda | `#C6A9F0` |
 | Ameixa | `#4A3550` |
 
-## 🤝 Como contribuir
+## Como contribuir
 
 Leia o [CONTRIBUTING.md](CONTRIBUTING.md). Em resumo: branch a partir da
 `staging`, commits no padrão Conventional Commits, PR com o template
 preenchido e CI verde. Toda participação segue o
 [Código de Conduta](CODE_OF_CONDUCT.md).
 
-## 👥 Equipe
+## Equipe
 
 | | |
 |---|---|
@@ -354,6 +354,6 @@ preenchido e CI verde. Toda participação segue o
 | **Pedro Fernandes Araújo** | [@PedroFAraujo](https://github.com/PedroFAraujo) |
 | **Gabriel Messias da Silva** | |
 
-## 📄 Licença
+## Licença
 
 Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
