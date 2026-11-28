@@ -1,0 +1,29 @@
+name: Labels
+
+# Labels como código: edite .github/labels.yml e o workflow sincroniza o
+# repositório. Labels que não estão no arquivo NÃO são apagadas (skip-delete).
+on:
+  push:
+    branches: [staging]
+    paths:
+      - .github/labels.yml
+      - .github/workflows/labels.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sincronizar labels
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crazy-max/ghaction-github-labeler@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          yaml-file: .github/labels.yml
+          skip-delete: true

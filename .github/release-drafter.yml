@@ -1,0 +1,49 @@
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
+categories:
+  - type: 'pre-exclude'
+    when:
+      label: 'skip-changelog'
+  - title: '💥 Mudanças que quebram compatibilidade'
+    semver-increment: major
+    when:
+      labels: ['breaking']
+  - title: '🚀 Novidades'
+    semver-increment: minor
+    when:
+      conventional:
+        type: 'feat'
+  - title: '🐛 Correções'
+    when:
+      conventional:
+        type: 'fix'
+  - title: '🔒 Segurança'
+    when:
+      labels: ['security']
+  - title: '⚡ Performance'
+    when:
+      conventional:
+        type: 'perf'
+  - title: '📚 Documentação'
+    when:
+      conventional:
+        type: 'docs'
+  - title: '📦 Dependências'
+    when:
+      labels: ['dependencies']
+  - title: '🧰 Manutenção'
+    when:
+      conventional:
+        types: ['chore', 'ci', 'build', 'refactor', 'test', 'style']
+  - type: 'version-resolver'
+    semver-increment: patch
+
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-title-escapes: '\<*_&'
+template: |
+  ## O que mudou
+
+  $CHANGES
+
+  **Comparação completa:** https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION

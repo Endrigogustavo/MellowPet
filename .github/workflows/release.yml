@@ -1,0 +1,28 @@
+name: Release
+
+# Cada merge em production atualiza o rascunho da próxima release com as
+# mudanças agrupadas por tipo (feat, fix, ...). Publicar o rascunho cria a tag.
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-drafter
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: Atualizar rascunho da release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: release-drafter/release-drafter@v7
+        with:
+          config-name: release-drafter.yml
+          commitish: production

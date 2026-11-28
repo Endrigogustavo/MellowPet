@@ -1,0 +1,67 @@
+# Rótulos aplicados automaticamente nos PRs conforme os arquivos alterados
+# (actions/labeler, workflow .github/workflows/pr.yml).
+
+'area: api':
+  - changed-files:
+      - any-glob-to-any-file: 'api/**'
+
+'area: app':
+  - changed-files:
+      - any-glob-to-any-file: 'app/**'
+
+'area: vision':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'app/modules/mellow-vision/**'
+          - 'app/src/vision/**'
+          - 'docs/specs/vision-*'
+
+'area: wear':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'wear/**'
+          - 'app/modules/mellow-wear/**'
+
+'area: supabase':
+  - changed-files:
+      - any-glob-to-any-file: 'supabase/**'
+
+'area: caregiver':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'app/src/care/**'
+          - 'api/routers/care.py'
+          - 'supabase/functions/care-push/**'
+          - 'supabase/migrations/*caregiver*'
+          - 'supabase/migrations/*care_*'
+
+'area: ai':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'api/services/ai_service.py'
+          - 'api/routers/ai_chat.py'
+          - 'app/modules/mellow-llm/**'
+
+'area: brand':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'brand/**'
+          - 'app/assets/**'
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'docs/**'
+          - '**/*.md'
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: '.github/**'
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'api/requirements*.txt'
+          - 'app/package.json'
+          - 'app/package-lock.json'
+          - 'wear/**/*.gradle.kts'

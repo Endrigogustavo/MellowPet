@@ -1,0 +1,88 @@
+# Labels do repositório (sincronizadas por .github/workflows/labels.yml).
+# Convenção: tipo sem prefixo, "area: *" para a parte do sistema,
+# "priority: *" para prioridade.
+
+# ── Tipo ──────────────────────────────────────────────────────────────────────
+- name: bug
+  color: d73a4a
+  description: Algo não funciona como deveria
+- name: feature
+  from_name: enhancement
+  color: a2eeef
+  description: Funcionalidade nova ou melhoria
+- name: docs
+  from_name: documentation
+  color: 0075ca
+  description: Documentação
+- name: refactor
+  color: c5def5
+  description: Mudança de código sem mudar comportamento
+- name: test
+  color: bfd4f2
+  description: Testes automatizados
+- name: chore
+  color: ededed
+  description: Manutenção, configuração, tarefas internas
+- name: ci
+  color: 5319e7
+  description: GitHub Actions, build e automação
+- name: security
+  color: b60205
+  description: Segurança e privacidade
+- name: dependencies
+  color: 0366d6
+  description: Atualização de dependências
+- name: breaking
+  color: e11d21
+  description: Quebra compatibilidade (API, schema ou contrato do app)
+
+# ── Área ──────────────────────────────────────────────────────────────────────
+- name: 'area: api'
+  color: 1d76db
+  description: Backend FastAPI (api/)
+- name: 'area: app'
+  color: 0e8a16
+  description: App React Native / Expo (app/)
+- name: 'area: vision'
+  color: 5ebeff
+  description: Motor de expressões faciais no dispositivo
+- name: 'area: wear'
+  color: fbca04
+  description: App do Galaxy Watch (wear/)
+- name: 'area: supabase'
+  color: 3ecf8e
+  description: Banco, RLS, migrations e edge functions
+- name: 'area: caregiver'
+  color: d4c5f9
+  description: Módulo do cuidador
+- name: 'area: ai'
+  color: c6a9f0
+  description: Chat, insights e provedores de IA
+- name: 'area: brand'
+  color: ffc9a8
+  description: Identidade visual e assets
+
+# ── Prioridade ────────────────────────────────────────────────────────────────
+- name: 'priority: high'
+  color: b60205
+  description: Resolver primeiro
+- name: 'priority: medium'
+  color: fbca04
+  description: Importante, sem urgência
+- name: 'priority: low'
+  color: c2e0c6
+  description: Quando houver tempo
+
+# ── Fluxo ─────────────────────────────────────────────────────────────────────
+- name: blocked
+  color: 000000
+  description: Depende de algo externo
+- name: good first issue
+  color: 7057ff
+  description: Boa para quem está começando no projeto
+- name: help wanted
+  color: 008672
+  description: Precisa de ajuda extra
+- name: skip-changelog
+  color: ffffff
+  description: Fica fora das notas de release
