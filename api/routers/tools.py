@@ -1,8 +1,6 @@
 """
 Tools Router — Emotion-aware quick actions, recovery plans, and wellness tools
 """
-from typing import Optional
-
 from fastapi import APIRouter, Query
 from pydantic import BaseModel
 

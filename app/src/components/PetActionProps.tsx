@@ -1,5 +1,5 @@
 import React from 'react';
-import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
 import type { PetKey } from '../data/pets';
 import { BRAND, hexA, mix } from '../theme/palette';
