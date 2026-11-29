@@ -1,11 +1,10 @@
 // Banca de revisão — relatório PDF (escape HTML, contagens) e regras de senha do cadastro.
+import assert from 'node:assert/strict';
+import test from 'node:test';
 //
 // O fuso é fixado em São Paulo ANTES de qualquer Date, para o teste de "dias
 // ativos" ser determinístico em qualquer máquina.
 process.env.TZ = 'America/Sao_Paulo';
-
-import assert from 'node:assert/strict';
-import test from 'node:test';
 
 const { escapeHtml, reportHtml, summarize } = await import('../src/reports/therapistReport.ts');
 const { checkPassword, confirmError } = await import('../src/auth/passwordRules.ts');
