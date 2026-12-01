@@ -60,10 +60,10 @@ dependencies {
   // play-services-wearable arrasta fragment 1.1.0, e o registerForActivityResult
   // quebra com fragment < 1.3. Sobe explicitamente; o app nao usa Fragment, mas
   // a versao antiga no classpath basta para estourar.
-  implementation("androidx.fragment:fragment:1.8.5")
+  implementation("androidx.fragment:fragment:1.9.1")
   implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 
-  implementation(platform("androidx.compose:compose-bom:2024.12.01"))
+  implementation(platform("androidx.compose:compose-bom:2026.11.01"))
   implementation("androidx.compose.ui:ui")
   implementation("androidx.compose.ui:ui-graphics")
   implementation("androidx.compose.ui:ui-tooling-preview")
@@ -75,20 +75,20 @@ dependencies {
 
   // Data Layer: a ponte com o celular. `coroutines-play-services` da o
   // `.await()` nas Task do GMS, para o codigo nao virar pilha de callback.
-  implementation("com.google.android.gms:play-services-wearable:18.2.0")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+  implementation("com.google.android.gms:play-services-wearable:20.0.1")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
 
   // Batimentos.
-  implementation("androidx.health:health-services-client:1.0.0-rc02")
-  implementation("com.google.guava:guava:33.3.1-android")
+  implementation("androidx.health:health-services-client:1.1.0")
+  implementation("com.google.guava:guava:33.8.0-android")
   implementation("androidx.concurrent:concurrent-futures-ktx:1.2.0")
 
   // Tile.
-  implementation("androidx.wear.tiles:tiles:1.4.1")
-  implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
-  implementation("androidx.wear.protolayout:protolayout:1.2.1")
-  implementation("androidx.wear.protolayout:protolayout-material:1.2.1")
-  implementation("androidx.wear.protolayout:protolayout-expression:1.2.1")
+  implementation("androidx.wear.tiles:tiles:1.6.2")
+  implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.3.0")
+  implementation("androidx.wear.protolayout:protolayout:1.4.2")
+  implementation("androidx.wear.protolayout:protolayout-material:1.4.2")
+  implementation("androidx.wear.protolayout:protolayout-expression:1.4.2")
 
   debugImplementation("androidx.compose.ui:ui-tooling")
 }
