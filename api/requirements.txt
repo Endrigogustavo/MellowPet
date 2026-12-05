@@ -7,7 +7,7 @@ email-validator==2.2.0
 
 # ── IA conversacional ────────────────────────────────────────────────────────
 # Os SDKs sao importados sob demanda; instale apenas o do provedor que usar.
-google-genai==2.19.0
+google-genai==3.6.1
 anthropic==0.26.0
 openai==1.30.1
 
